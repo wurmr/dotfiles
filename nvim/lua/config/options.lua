@@ -24,3 +24,6 @@ if not has_wayland then
     paste = { ["+"] = from_unnamed, ["*"] = from_unnamed },
   }
 end
+
+-- Nomad jobspecs (*.nomad, *.nomad.hcl) are HCL, so they pick up hcl formatting
+vim.filetype.add({ extension = { nomad = "hcl" } })
