@@ -6,3 +6,6 @@ fish/local.fish
 
 # herdr runtime state
 herdr/session-snapshots/
+
+# fish universal variables: machine state written by fish itself
+fish/fish_variables
