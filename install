@@ -20,6 +20,18 @@ stow --adopt --target="$HOME" zsh
 # Discard anything stow adopted, restoring our config as the symlink target.
 git reset --hard
 
+# zsh plugins for fish-like autosuggestions and syntax highlighting, for
+# machines without fish. .zshrc prefers distro packages when they exist.
+if command -v zsh >/dev/null && command -v git >/dev/null; then
+  plugdir="$HOME/.local/share/zsh/plugins"
+  for repo in zsh-users/zsh-autosuggestions zsh-users/zsh-syntax-highlighting; do
+    name=${repo#*/}
+    [ -d "$plugdir/$name" ] ||
+      git clone --quiet --depth 1 "https://github.com/$repo" "$plugdir/$name" ||
+      echo "warning: could not clone $repo" >&2
+  done
+fi
+
 # Sync nvim as well
 if command -v nvim >/dev/null; then
   nvim --headless "+Lazy! sync" +qa
